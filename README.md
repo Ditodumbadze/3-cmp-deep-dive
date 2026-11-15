@@ -1,59 +1,81 @@
-# CmpDeepDive
+# CMP Deep Dive — სერვისების მართვის Dashboard
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.2.6.
+ეს არის Angular-ზე შექმნილი ერთგვერდიანი დემო-dashboard. ინტერფეისი აერთიანებს სერვერის სტატუსის ბარათს, ბოლო 7 დღის სატესტო ტრაფიკის გრაფიკს და საკონტაქტო მოთხოვნის ფორმის პროტოტიპს.
 
-## Development server
+პროექტი აჩვენებს Angular-ის კომპონენტებად დაყოფის პრაქტიკას: საერთო UI ელემენტების ხელახლა გამოყენებას, კომპონენტებს შორის მონაცემების გადაცემას, შაბლონებში პირობით და განმეორებით რენდერინგს, ასევე კომპონენტის რესურსების სწორად გასუფთავებას. მონაცემები ამ ეტაპზე დემოა და backend/API-სთან დაკავშირებული არ არის.
 
-To start a local development server, run:
+## ფუნქციები
 
-```bash
-ng serve
-```
+- **სერვერის სტატუსის დემო:** გვერდის გახსნისას სტატუსი იწყება როგორც „უცნობი“. შემდეგ ის ყოველ 5 წამში შემთხვევითად იცვლება ონლაინ, გათიშულ ან უცნობ მდგომარეობებს შორის. თითოეულ მდგომარეობას შესაბამისი ტექსტი და ვიზუალური ფერი აქვს.
+- **ტრაფიკის გრაფიკი:** აჩვენებს შვიდ სატესტო მნიშვნელობას, როგორც ვერტიკალურ სვეტებს. სვეტების სიმაღლე მაქსიმალურ მნიშვნელობასთან შეფარდებით გამოითვლება, ამიტომ მონაცემების დიაპაზონი გრაფიკზე ადვილად შესადარებელია.
+- **მოთხოვნის ფორმის პროტოტიპი:** შეიცავს სათაურის input-ს, მოთხოვნის textarea-სა და „დასრულება“ ღილაკს. ფორმის მონაცემები ჯერ არ მოწმდება, არ ინახება და არსად იგზავნება.
+- **ადაპტირებადი განლაგება:** ეკრანის სიგანე 768px-ზე ნაკლებია — dashboard-ის ბარათები ვერტიკალურად ლაგდება; უფრო დიდ ეკრანზე ჰორიზონტალურად.
+- **საერთო ვიზუალური ელემენტები:** dashboard-ის ბარათი, ღილაკი და ლეიბლიანი ველის კომპონენტი გამოყოფილია დამოუკიდებელ კომპონენტებად.
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## კომპონენტები და მათი როლი
 
-## Code scaffolding
+| კომპონენტი | დანიშნულება და გამოყენებული მიდგომები |
+| --- | --- |
+| `App` | აპლიკაციის ძირითადი კომპონენტი. აწყობს header-სა და dashboard-ის სამ ბარათს, გადასცემს მათ სათაურებსა და სურათების აღწერებს. |
+| `Header` | აჩვენებს ლოგოს, ნავიგაციის ბმულებსა და გასვლის ღილაკს. ამჟამად ბმულები მთავარ მისამართზე გადადის, ხოლო გასვლის ღილაკს მოქმედება არ აქვს. |
+| `DashboardItem` | ხელახლა გამოყენებადი dashboard ბარათი. სავალდებულო `input()`-ებით იღებს `image`-სა და `title`-ს; `ng-content`-ით კი შიგთავსად შვილობილ კომპონენტს ათავსებს. |
+| `ServerStatus` | სტატუსს Angular `signal`-ში ინახავს და `@if`-ით შესაბამის ტექსტსა და სტილს აჩვენებს. `OnInit`-ზე იწყებს 5-წამიან ტაიმერს, `DestroyRef`-ით კი კომპონენტის დახურვისას მას ასუფთავებს. |
+| `Traffic` | სატესტო მონაცემებს ინახავს, მაქსიმალურ მნიშვნელობას გამოთვლის და `@for`-ით გრაფიკის სვეტებს ქმნის. |
+| `Tickets` | მოთხოვნების სექციის კომპონენტი; ამჟამად მასში ახალი მოთხოვნის ფორმა (`NewTicket`) არის ჩასმული. |
+| `NewTicket` | ფორმის სათაურისა და მოთხოვნის ველებს `Control`-ით, ხოლო ღილაკს `Button`-ით აწყობს. გაგზავნის დამმუშავებელი ჯერ არ აქვს. |
+| `Control` | `label`-ს სავალდებულო input-ით იღებს და `ng-content`-ის შერჩევითი პროექციით input-ს ან textarea-ს ლეიბლის ქვეშ ათავსებს. |
+| `Button` | `button[appbutton]` და `a[appbutton]` ელემენტებზე გამოყენებული სტილიზაციის კომპონენტი. `ng-content`-ით იღებს ღილაკის ტექსტსა და სურვილისამებრ `icon`-ს. |
+| `Ticket` | ცალკეული ticket-ის საწყისი/placeholder კომპონენტი. მიმდინარე dashboard-ში გამოყენებული არ არის. |
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+`DashboardItem`-სა და `Control`-ში `ng-content`-ის გამოყენება აჩვენებს შინაარსის პროექციას: მშობელი კომპონენტი განსაზღვრავს ჩასასმელ შინაარსს, ხოლო შვილობილი — მის განლაგებას. სტატუსის კომპონენტი ასევე იყენებს Angular-ის თანამედროვე `@if` სინტაქსს; ტრაფიკის კომპონენტი — `@for` სინტაქსს.
 
-```bash
-ng generate component component-name
-```
+## ტექნოლოგიები
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+- Angular 22 და TypeScript
+- Angular standalone კომპონენტები და `signal`-ები
+- HTML შაბლონები და კომპონენტების CSS
+- Angular CLI და Vitest-ზე დაფუძნებული ტესტების გაშვება
 
-```bash
-ng generate --help
-```
+## გაშვება
 
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
+საჭიროა Node.js და npm.
 
 ```bash
-ng e2e
+npm install
+npm start
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+შემდეგ გახსენით [http://localhost:4200](http://localhost:4200). განვითარების სერვერი კოდის ცვლილებებს ავტომატურად ასახავს.
 
-## Additional Resources
+## სასარგებლო ბრძანებები
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+```bash
+npm start       # ლოკალური განვითარების სერვერი
+npm run build   # production build
+npm test        # unit ტესტების გაშვება
+```
+
+Production build-ის შედეგი `dist/` საქაღალდეში იქმნება.
+
+## პროექტის სტრუქტურა
+
+```text
+src/
+  app/
+    dashboard/       # dashboard-ის ბარათები, სტატუსი, ტრაფიკი და მოთხოვნები
+    header/          # ზედა ნავიგაცია
+    shared/          # ხელახლა გამოყენებადი ღილაკი და ფორმის ველი
+    app.ts           # ძირითადი კომპონენტი
+    app.html         # გვერდის შაბლონი
+  styles.css         # გლობალური სტილები
+public/              # ლოგო და dashboard-ის ილუსტრაციები
+```
+
+## მიმდინარე ფარგლები
+
+ეს ვერსია UI-სა და Angular-ის კომპონენტურ სტრუქტურაზეა ფოკუსირებული. სტატუსი შემთხვევითად გენერირდება, ტრაფიკი ფიქსირებული სატესტო მონაცემებით იხატება, ხოლო ფორმას გაგზავნის ლოგიკა არ აქვს. ასევე, header-ის ბმულები ჯერ რეალურ გვერდებს არ ხსნის და გასვლის მოქმედება არ არის იმპლემენტირებული. ეს ნაწილები შეიძლება შემდეგ ეტაპზე დაუკავშირდეს API-ს, ვალიდაციასა და აპლიკაციის ნავიგაციას.
+
+## პროექტის ავტორი
+ავტორი: დიტო დუმბაძე
+
+GitHub: https://github.com/Ditodumbadze

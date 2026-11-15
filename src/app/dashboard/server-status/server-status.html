@@ -1,0 +1,17 @@
+<div [class]="{
+      status: true,
+      'status-online': currentStatus() === 'online',
+      'status-offline': currentStatus() === 'offline',
+      'status-unknown': currentStatus() === 'unknown'
+}" >
+  @if (currentStatus() === 'online') {
+  <p>სერვერები ონლაინ რეჟიმშია</p>
+  <p>ყველა სისტემა მუშა მდგომარეობაშია.</p>
+  } @else if (currentStatus() === 'offline') {
+  <p>სერვერები გათიშულია</p>
+  <p>ფუნქციონირება მალე აღდგება.</p>
+  } @else {
+  <p>სერვერის სტატუსი უცნობია</p>
+  <p>სერვერის სტატუსის მიღება ვერ მოხერხდა.</p>
+  }
+</div>
