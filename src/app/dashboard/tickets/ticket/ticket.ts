@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, input, output, signal } from '@angular/core';
+import { Ticket } from '../ticket-model';
 
 @Component({
   imports: [],
@@ -6,4 +7,15 @@ import { Component } from '@angular/core';
   styleUrl: './ticket.css',
   templateUrl: './ticket.html',
 })
-export class Ticket {}
+export class TicketComponent {
+  data = input.required<Ticket>()
+  close = output()
+  detailsViseble = signal(false)
+
+  onToggleDetails() {
+    this.detailsViseble.update((wasVisible) => !wasVisible)
+  }
+onMarkAsCompleted(){
+  this.close.emit()
+}
+}

@@ -1,2 +1,11 @@
-<app-new-ticket />
+<ul>
+  @for (ticket of tickets; track ticket.id) {
+  <li>
+    <app-ticket [data]="ticket" (close)="onCloseTicket(ticket.id)"/>
+  </li>
+  } @empty {
+    <p>ჩანაწერი არ არის</p>
+  }
+</ul>
 
+<app-new-ticket (add)="onAdd( $event )" />
